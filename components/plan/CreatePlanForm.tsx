@@ -184,6 +184,7 @@ export function CreatePlanForm({ onCreated }: CreatePlanFormProps) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <TokenSelect
+          network={network}
           value={token.tokenId}
           onChange={(selection) =>
             setToken({
