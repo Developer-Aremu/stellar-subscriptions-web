@@ -467,6 +467,7 @@ export function refreshAllowance(ctx: WriteCtx, token: string): Promise<TxResult
 
 export interface CreatePlanInput {
   name: string;
+  description?: string | null;
   token: string;
   amountPerPeriod: bigint;
   intervalLedgers: number;
@@ -476,6 +477,9 @@ export interface CreatePlanInput {
 // Callers must call `invalidatePlans` (hooks/usePlans.ts) after this succeeds:
 // creating a plan changes the plan cache.
 export async function createPlan(ctx: WriteCtx, input: CreatePlanInput): Promise<TxResult & { id: number }> {
+  if (input.description != null && new TextEncoder().encode(input.description).length > 256) {
+    throw new Error("Plan descriptions must be at most 256 UTF-8 bytes.");
+  }
   const result = await invokeContract(
     ctx,
     ids(ctx.network).plan,
@@ -487,6 +491,7 @@ export async function createPlan(ctx: WriteCtx, input: CreatePlanInput): Promise
       arg.i128(input.amountPerPeriod),
       arg.u32(input.intervalLedgers),
       arg.i128(input.defaultCap),
+      input.description == null ? xdr.ScVal.scvVoid() : arg.string(input.description),
     ],
     PLAN_ERRORS,
   );
