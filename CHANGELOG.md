@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- initialize and reset native token IDs for the active network. (#391)
+
+### Fixed
+
 - send zero trial ledgers by default when subscribing. (#390)
 
 ### Fixed
