@@ -391,6 +391,7 @@ export interface SubscribeInput {
   intervalLedgers: number;
   totalCap: bigint;
   planId: number;
+  trialLedgers?: number;
 }
 
 /**
@@ -411,6 +412,7 @@ export async function subscribe(ctx: WriteCtx, input: SubscribeInput): Promise<T
       arg.u32(input.intervalLedgers),
       arg.i128(input.totalCap),
       arg.u64(input.planId),
+      arg.u32(input.trialLedgers ?? 0),
     ],
     SUBSCRIPTION_ERRORS,
   );
